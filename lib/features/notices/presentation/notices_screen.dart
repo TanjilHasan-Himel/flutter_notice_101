@@ -276,7 +276,7 @@ class NoticesScreen extends ConsumerWidget {
   }
 }
 
-class _FilterChipBar extends StatelessWidget {
+class _FilterChipBar extends StatefulWidget {
   const _FilterChipBar({
     required this.filter,
     required this.unreadCount,
@@ -290,61 +290,158 @@ class _FilterChipBar extends StatelessWidget {
   final ValueChanged<NoticeCategory?> onToggleCategory;
 
   @override
+  State<_FilterChipBar> createState() => _FilterChipBarState();
+}
+
+class _FilterChipBarState extends State<_FilterChipBar> {
+  bool _showCategories = false;
+
+  @override
   Widget build(BuildContext context) {
-    return SingleChildScrollView(
-      scrollDirection: Axis.horizontal,
+    final filter = widget.filter;
+    final colors = context.noticeColors;
+    final hasCategory = filter.category != null;
+    final iconActive = _showCategories || hasCategory;
+
+    return Padding(
       padding: const EdgeInsets.fromLTRB(
         NoticeThemeTokens.spaceLg,
         NoticeThemeTokens.spaceXs,
         NoticeThemeTokens.spaceLg,
         NoticeThemeTokens.spaceSm,
       ),
-      child: Row(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          _FilterPill(
-            label: 'filter_all'.tr(),
-            selected:
-                filter.status == NoticeStatusFilter.all &&
-                filter.category == null,
-            onTap: () {
-              onSelectStatus(NoticeStatusFilter.all);
-              if (filter.category != null) {
-                onToggleCategory(filter.category);
-              }
-            },
+          Row(
+            children: [
+              _FilterPill(
+                label: 'filter_all'.tr(),
+                selected:
+                    filter.status == NoticeStatusFilter.all && !hasCategory,
+                onTap: () {
+                  widget.onSelectStatus(NoticeStatusFilter.all);
+                  if (filter.category != null) {
+                    widget.onToggleCategory(filter.category);
+                  }
+                },
+              ),
+              const SizedBox(width: NoticeThemeTokens.spaceSm),
+              _FilterPill(
+                label: 'filter_unread'.tr(),
+                badgeCount: widget.unreadCount,
+                selected: filter.status == NoticeStatusFilter.unread,
+                onTap: () => widget.onSelectStatus(
+                  filter.status == NoticeStatusFilter.unread
+                      ? NoticeStatusFilter.all
+                      : NoticeStatusFilter.unread,
+                ),
+              ),
+              const SizedBox(width: NoticeThemeTokens.spaceSm),
+              Tooltip(
+                message: 'a11y_filter_topics'.tr(),
+                child: Material(
+                  color: iconActive ? colors.iconTileBg : colors.unreadCardBg,
+                  borderRadius: BorderRadius.circular(
+                    NoticeThemeTokens.chipRadius,
+                  ),
+                  child: InkWell(
+                    onTap: () =>
+                        setState(() => _showCategories = !_showCategories),
+                    borderRadius: BorderRadius.circular(
+                      NoticeThemeTokens.chipRadius,
+                    ),
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: NoticeThemeTokens.spaceMd,
+                        vertical: NoticeThemeTokens.spaceSm,
+                      ),
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(
+                          NoticeThemeTokens.chipRadius,
+                        ),
+                        border: Border.all(
+                          color: iconActive
+                              ? colors.brandPrimary
+                              : colors.readBorder,
+                        ),
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(
+                            Icons.filter_list_rounded,
+                            size: 18,
+                            color: iconActive
+                                ? colors.brandPrimary
+                                : colors.unreadInk,
+                          ),
+                          if (hasCategory && !_showCategories) ...[
+                            const SizedBox(width: 6),
+                            Text(
+                              _categoryLabel(filter.category!),
+                              style: TextStyle(
+                                fontSize: 13,
+                                fontWeight: FontWeight.w600,
+                                color: colors.brandPrimary,
+                              ),
+                            ),
+                          ],
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ],
           ),
-          const SizedBox(width: NoticeThemeTokens.spaceSm),
-          _FilterPill(
-            label: 'filter_unread'.tr(),
-            badgeCount: unreadCount,
-            selected: filter.status == NoticeStatusFilter.unread,
-            onTap: () => onSelectStatus(
-              filter.status == NoticeStatusFilter.unread
-                  ? NoticeStatusFilter.all
-                  : NoticeStatusFilter.unread,
-            ),
-          ),
-          const SizedBox(width: NoticeThemeTokens.spaceSm),
-          _FilterPill(
-            label: 'category_exams'.tr(),
-            selected: filter.category == NoticeCategory.exams,
-            onTap: () => onToggleCategory(NoticeCategory.exams),
-          ),
-          const SizedBox(width: NoticeThemeTokens.spaceSm),
-          _FilterPill(
-            label: 'category_classes'.tr(),
-            selected: filter.category == NoticeCategory.classes,
-            onTap: () => onToggleCategory(NoticeCategory.classes),
-          ),
-          const SizedBox(width: NoticeThemeTokens.spaceSm),
-          _FilterPill(
-            label: 'category_general'.tr(),
-            selected: filter.category == NoticeCategory.general,
-            onTap: () => onToggleCategory(NoticeCategory.general),
+          AnimatedSize(
+            duration: const Duration(milliseconds: 200),
+            curve: Curves.easeOutCubic,
+            alignment: Alignment.topLeft,
+            child: _showCategories
+                ? Padding(
+                    padding: const EdgeInsets.only(
+                      top: NoticeThemeTokens.spaceSm,
+                    ),
+                    child: Wrap(
+                      spacing: NoticeThemeTokens.spaceSm,
+                      runSpacing: NoticeThemeTokens.spaceSm,
+                      children: [
+                        _FilterPill(
+                          label: 'category_exams'.tr(),
+                          selected: filter.category == NoticeCategory.exams,
+                          onTap: () =>
+                              widget.onToggleCategory(NoticeCategory.exams),
+                        ),
+                        _FilterPill(
+                          label: 'category_classes'.tr(),
+                          selected: filter.category == NoticeCategory.classes,
+                          onTap: () =>
+                              widget.onToggleCategory(NoticeCategory.classes),
+                        ),
+                        _FilterPill(
+                          label: 'category_general'.tr(),
+                          selected: filter.category == NoticeCategory.general,
+                          onTap: () =>
+                              widget.onToggleCategory(NoticeCategory.general),
+                        ),
+                      ],
+                    ),
+                  )
+                : const SizedBox(width: double.infinity),
           ),
         ],
       ),
     );
+  }
+
+  String _categoryLabel(NoticeCategory category) {
+    return switch (category) {
+      NoticeCategory.exams => 'category_exams'.tr(),
+      NoticeCategory.classes => 'category_classes'.tr(),
+      NoticeCategory.general => 'category_general'.tr(),
+    };
   }
 }
 

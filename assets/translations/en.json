@@ -47,5 +47,6 @@
   "debug_reset_reads_desc": "Clears saved read flags and reloads starter state",
   "a11y_unread_notice": "Unread notice",
   "a11y_read_notice": "Read notice",
-  "a11y_more_options": "More options"
+  "a11y_more_options": "More options",
+  "a11y_filter_topics": "Toggle topic filters"
 }

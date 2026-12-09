@@ -47,5 +47,6 @@
   "debug_reset_reads_desc": "সেভ করা পড়ার তথ্য মুছে শুরুর অবস্থায় ফিরিয়ে আনবে",
   "a11y_unread_notice": "অপঠিত নোটিস",
   "a11y_read_notice": "পঠিত নোটিস",
-  "a11y_more_options": "আরও অপশন"
+  "a11y_more_options": "আরও অপশন",
+  "a11y_filter_topics": "বিষয়ভিত্তিক ফিল্টার"
 }

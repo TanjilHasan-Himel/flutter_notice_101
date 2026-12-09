@@ -245,5 +245,33 @@ void main() {
         expect(find.text('পড়ার অবস্থা রিসেট করুন'), findsOneWidget);
       },
     );
+
+    testWidgets('topic filter icon expands and collapses category chips', (
+      tester,
+    ) async {
+      when(() => repo.fetchNotices()).thenAnswer(
+        (_) async => NoticesResponse(
+          serverTime: '2026-12-09T12:00:00Z',
+          notices: _testNotices(),
+        ),
+      );
+
+      await _pumpBoard(tester, repo, scopeKey: UniqueKey());
+      await tester.pumpAndSettle();
+
+      expect(find.text('Exams'), findsNothing);
+
+      await tester.tap(find.byIcon(Icons.filter_list_rounded));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Exams'), findsOneWidget);
+      expect(find.text('Classes'), findsOneWidget);
+      expect(find.text('General'), findsOneWidget);
+
+      await tester.tap(find.byIcon(Icons.filter_list_rounded));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Exams'), findsNothing);
+    });
   });
 }
