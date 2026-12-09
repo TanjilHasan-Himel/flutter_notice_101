@@ -1,16 +1,80 @@
-# notice_101
+# Notice 101
 
-A new Flutter project.
+A single-screen student notice board built with Flutter and Dart 3. Unread notices stand out clearly without relying on color alone, tapping a notice expands it in place and marks it read optimistically, and failed saves roll back gracefully with a `RETRY` snackbar.
 
-## Getting Started
+## Features Implemented
 
-This project is a starting point for a Flutter application.
+### Core
+- **Single-screen notice board** with `All` and `Unread` (live badge count) filter pills and `Mark all read`.
+- **Expand-in-place cards** (`AnimatedCrossFade`) with no separate detail screen.
+- **Accessible unread indicators:** bold title, indicator dot, `"New"` badge, tinted icon tile, and high-contrast border/surface vs. faded read cards.
+- **Optimistic updates & double-tap protection:** immediate UI feedback with `inFlightIds` and `isMarkingAll` guards against duplicate requests.
+- **Graceful rollback:** failed saves restore the prior read status and show `"Couldn't mark as read"` with a `RETRY` action (no raw error strings).
+- **All required states:**
+  - **Loading:** 5-card animated skeleton (`5s` simulated `GET /notices` latency).
+  - **Empty:** `"No notices yet"` (global empty) and `"You're all caught up"` (when `Unread` filter has zero unread items).
+  - **Error:** `"Couldn't load notices"` with `Retry` button (triggered by offline network check or debug toggle).
+- **Pull-to-refresh** via `RefreshIndicator` across list, empty, and error states.
+- **Mock API + persistence:** `Dio` `NoticeMockInterceptor` serving 12 English & Bangla notices from `assets/mock/notices.json`, keeping read flags in memory and persisting overrides in `SharedPreferences` across app restarts.
+- **Localization & theming:** English (`en`) and Bangla (`bn`) via `easy_localization` (zero hard-coded UI strings), plus Light & Dark themes using `#0891B2`, `#E6F6FA`, `#0F2530`, and `#E5484D`.
 
-A few resources to get you started if this is your first Flutter project:
+### Bonus Features
+- **Category filter chips:** `Exams`, `Classes`, and `General`.
+- **Swipe to mark read/unread with undo:** horizontal swipe (`Dismissible` with `confirmDismiss` returning `false`) plus `UNDO` snackbar.
+- **Attachment chip:** notices with `attachment_url` show an attachment chip inside the expanded body that opens an offline preview and copy-link bottom sheet.
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+## Architecture
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+Feature-first clean architecture under `lib/features/notices/`:
+
+- `domain/` — `Notice`, `NoticesResponse` (Freezed), `NoticeFilter`, `NoticeFailure`, `NoticeDebugStore`, and `NoticesRepository` contract (plus `noticesRepositoryProvider`).
+- `data/` — `NoticeMockInterceptor` (Dio), `IoNetworkChecker`, and `NoticesRepositoryImpl`.
+- `presentation/` — `NoticesController` (Riverpod `AsyncNotifier`), `NoticesScreen`, and widgets (`NoticeCard`, `NoticesSkeletonList`, `NoticesEmptyView`, `NoticesErrorView`, `AttachmentPreviewSheet`, `DebugOptionsSheet`).
+
+**Dependency rule:** `presentation` imports only `domain` and `core`. Screens never import `data`.
+
+## How to Run
+
+```bash
+flutter pub get
+dart run build_runner build
+flutter run
+```
+
+### Verification Commands
+
+```bash
+dart format --output=none --set-exit-if-changed .
+flutter analyze
+flutter test
+```
+
+### Testing States & Rollback in the App
+Open the overflow menu (`⋮`) in the top-right corner to switch **Language (EN / বাংলা)**, **Light / Dark theme**, or open **Debug options**:
+- **Fail next load once:** triggers the Error state on the next load/refresh.
+- **Fail next save once:** triggers optimistic rollback + `"Couldn't mark as read"` `RETRY` snackbar on the next tap/swipe/mark-all.
+- **Simulate empty response once:** triggers `"No notices yet"` on the next load/refresh.
+- **Reset read state:** clears `SharedPreferences` overrides and restores the starter flags.
+- Turning off device internet also triggers the offline error state via `IoNetworkChecker`.
+
+## Key Decisions
+
+1. **Disabling Riverpod 3 automatic retry (`_noAutoRetry`):** Riverpod 3 retries failed `AsyncNotifier.build()` calls automatically after 200ms by default. Passing `retry: _noAutoRetry` ensures the Error screen remains visible until the user taps **Retry**.
+2. **Read override map in `SharedPreferences`:** Storing `{id: bool}` overrides instead of only read IDs preserves both newly read notices and starter-read notices swiped back to unread across restarts.
+3. **`build.yaml` `field_rename: snake`:** Maps JSON `snake_case` keys to Dart `camelCase` Freezed fields cleanly without `@JsonKey` parameter lint warnings or `// ignore` suppressions.
+4. **Overflow menu (`⋮`) & offline attachment sheet:** Keeps the header faithful to the wireframe (`Notices` + `Mark all read`) and lets attachment links work reliably offline without extra native plugin setup.
+
+## What Was Cut / Kept Minimal
+
+- External browser launching (`url_launcher`) and PDF viewer packages were omitted since all notice links are offline mock URLs; replaced with an in-app preview and clipboard copy sheet.
+- No separate detail screen or deep-link routes beyond `/` (`go_router`), per the single-screen brief.
+
+## What I Would Do With More Time
+
+- Add keyword search across English/Bangla titles and bodies.
+- Add golden screenshot tests across Light/Dark and EN/BN locales.
+- Add pagination / `server_time` delta sync and local scheduled reminders for upcoming exams.
+
+## AI Usage Log
+
+All prompts used during planning and implementation are documented chronologically in [AI_PROMPTS.md](AI_PROMPTS.md).
