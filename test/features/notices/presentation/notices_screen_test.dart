@@ -172,7 +172,7 @@ void main() {
       await _pumpBoard(tester, repo, scopeKey: UniqueKey());
       await tester.pumpAndSettle();
 
-      await tester.tap(find.byTooltip('Unread'));
+      await tester.tap(find.text('Unread'));
       await tester.pumpAndSettle();
 
       expect(find.text("You're all caught up"), findsOneWidget);
@@ -246,37 +246,37 @@ void main() {
       },
     );
 
-    testWidgets('filter pills stay as icons and expand text on tap', (
-      tester,
-    ) async {
-      when(() => repo.fetchNotices()).thenAnswer(
-        (_) async => NoticesResponse(
-          serverTime: '2026-12-09T12:00:00Z',
-          notices: _testNotices(),
-        ),
-      );
+    testWidgets(
+      'filter chips show all labels at once and filter notices by category',
+      (tester) async {
+        when(() => repo.fetchNotices()).thenAnswer(
+          (_) async => NoticesResponse(
+            serverTime: '2026-12-09T12:00:00Z',
+            notices: _testNotices(),
+          ),
+        );
 
-      await _pumpBoard(tester, repo, scopeKey: UniqueKey());
-      await tester.pumpAndSettle();
+        await _pumpBoard(tester, repo, scopeKey: UniqueKey());
+        await tester.pumpAndSettle();
 
-      // Default: All is selected/expanded; Unread & category pills show icons only.
-      expect(find.text('All'), findsOneWidget);
-      expect(find.text('Unread'), findsNothing);
-      expect(find.text('Exams'), findsNothing);
+        expect(find.text('All'), findsOneWidget);
+        expect(find.text('Unread'), findsOneWidget);
+        expect(find.text('Exams'), findsOneWidget);
+        expect(find.text('Classes'), findsOneWidget);
+        expect(find.text('General'), findsOneWidget);
 
-      // Tap Exams icon pill -> expands to show "Exams" label and shrinks "All".
-      await tester.tap(find.byTooltip('Exams'));
-      await tester.pumpAndSettle();
+        await tester.tap(find.text('Classes'));
+        await tester.pumpAndSettle();
 
-      expect(find.text('Exams'), findsOneWidget);
-      expect(find.text('All'), findsNothing);
+        expect(find.text('Class rescheduled'), findsOneWidget);
+        expect(find.text('Holiday notice'), findsNothing);
 
-      // Tap Exams again -> deselects and restores "All".
-      await tester.tap(find.byTooltip('Exams'));
-      await tester.pumpAndSettle();
+        await tester.tap(find.text('All'));
+        await tester.pumpAndSettle();
 
-      expect(find.text('Exams'), findsNothing);
-      expect(find.text('All'), findsOneWidget);
-    });
+        expect(find.text('Class rescheduled'), findsOneWidget);
+        expect(find.text('Holiday notice'), findsOneWidget);
+      },
+    );
   });
 }

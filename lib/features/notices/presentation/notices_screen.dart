@@ -293,18 +293,18 @@ class _FilterChipBar extends StatelessWidget {
   Widget build(BuildContext context) {
     final hasCategory = filter.category != null;
 
-    return SingleChildScrollView(
-      scrollDirection: Axis.horizontal,
+    return Padding(
       padding: const EdgeInsets.fromLTRB(
         NoticeThemeTokens.spaceLg,
         NoticeThemeTokens.spaceXs,
         NoticeThemeTokens.spaceLg,
         NoticeThemeTokens.spaceSm,
       ),
-      child: Row(
+      child: Wrap(
+        spacing: NoticeThemeTokens.spaceSm,
+        runSpacing: NoticeThemeTokens.spaceSm,
         children: [
           _FilterPill(
-            icon: Icons.all_inbox_rounded,
             label: 'filter_all'.tr(),
             selected: filter.status == NoticeStatusFilter.all && !hasCategory,
             onTap: () {
@@ -314,9 +314,7 @@ class _FilterChipBar extends StatelessWidget {
               }
             },
           ),
-          const SizedBox(width: NoticeThemeTokens.spaceSm),
           _FilterPill(
-            icon: Icons.mark_email_unread_outlined,
             label: 'filter_unread'.tr(),
             badgeCount: unreadCount,
             selected: filter.status == NoticeStatusFilter.unread,
@@ -326,23 +324,17 @@ class _FilterChipBar extends StatelessWidget {
                   : NoticeStatusFilter.unread,
             ),
           ),
-          const SizedBox(width: NoticeThemeTokens.spaceSm),
           _FilterPill(
-            icon: Icons.campaign_rounded,
             label: 'category_exams'.tr(),
             selected: filter.category == NoticeCategory.exams,
             onTap: () => onToggleCategory(NoticeCategory.exams),
           ),
-          const SizedBox(width: NoticeThemeTokens.spaceSm),
           _FilterPill(
-            icon: Icons.videocam_rounded,
             label: 'category_classes'.tr(),
             selected: filter.category == NoticeCategory.classes,
             onTap: () => onToggleCategory(NoticeCategory.classes),
           ),
-          const SizedBox(width: NoticeThemeTokens.spaceSm),
           _FilterPill(
-            icon: Icons.description_outlined,
             label: 'category_general'.tr(),
             selected: filter.category == NoticeCategory.general,
             onTap: () => onToggleCategory(NoticeCategory.general),
@@ -355,14 +347,12 @@ class _FilterChipBar extends StatelessWidget {
 
 class _FilterPill extends StatelessWidget {
   const _FilterPill({
-    required this.icon,
     required this.label,
     required this.selected,
     required this.onTap,
     this.badgeCount,
   });
 
-  final IconData icon;
   final String label;
   final bool selected;
   final VoidCallback onTap;
@@ -376,81 +366,60 @@ class _FilterPill extends StatelessWidget {
       button: true,
       selected: selected,
       label: label,
-      child: Tooltip(
-        message: label,
-        child: Material(
-          color: selected ? colors.brandPrimary : colors.unreadCardBg,
+      child: Material(
+        color: selected ? colors.brandPrimary : colors.unreadCardBg,
+        borderRadius: BorderRadius.circular(NoticeThemeTokens.chipRadius),
+        child: InkWell(
+          onTap: onTap,
           borderRadius: BorderRadius.circular(NoticeThemeTokens.chipRadius),
-          child: InkWell(
-            onTap: onTap,
-            borderRadius: BorderRadius.circular(NoticeThemeTokens.chipRadius),
-            child: AnimatedContainer(
-              duration: const Duration(milliseconds: 220),
-              curve: Curves.easeOutCubic,
-              padding: EdgeInsets.symmetric(
-                horizontal: selected
-                    ? NoticeThemeTokens.spaceMd + 2
-                    : NoticeThemeTokens.spaceMd,
-                vertical: NoticeThemeTokens.spaceSm,
+          child: AnimatedContainer(
+            duration: const Duration(milliseconds: 180),
+            curve: Curves.easeOutCubic,
+            padding: const EdgeInsets.symmetric(
+              horizontal: NoticeThemeTokens.spaceMd + 2,
+              vertical: NoticeThemeTokens.spaceSm - 1,
+            ),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(NoticeThemeTokens.chipRadius),
+              border: Border.all(
+                color: selected ? colors.brandPrimary : colors.readBorder,
               ),
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(
-                  NoticeThemeTokens.chipRadius,
+            ),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  label,
+                  style: TextStyle(
+                    fontSize: 13.5,
+                    fontWeight: FontWeight.w600,
+                    color: selected ? Colors.white : colors.unreadInk,
+                  ),
                 ),
-                border: Border.all(
-                  color: selected ? colors.brandPrimary : colors.readBorder,
-                ),
-              ),
-              child: AnimatedSize(
-                duration: const Duration(milliseconds: 220),
-                curve: Curves.easeOutCubic,
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Icon(
-                      icon,
-                      size: 18,
-                      color: selected ? Colors.white : colors.unreadInk,
+                if (badgeCount != null) ...[
+                  const SizedBox(width: 6),
+                  Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 6,
+                      vertical: 1,
                     ),
-                    if (selected) ...[
-                      const SizedBox(width: 6),
-                      Text(
-                        label,
-                        style: const TextStyle(
-                          fontSize: 13.5,
-                          fontWeight: FontWeight.w600,
-                          color: Colors.white,
-                        ),
+                    decoration: BoxDecoration(
+                      color: selected
+                          ? Colors.white.withValues(alpha: 0.22)
+                          : colors.iconTileBg,
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                    child: Text(
+                      '$badgeCount',
+                      style: TextStyle(
+                        fontSize: 11.5,
+                        fontWeight: FontWeight.w700,
+                        color: selected ? Colors.white : colors.brandPrimary,
                       ),
-                    ],
-                    if (badgeCount != null) ...[
-                      const SizedBox(width: 6),
-                      Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 6,
-                          vertical: 1,
-                        ),
-                        decoration: BoxDecoration(
-                          color: selected
-                              ? Colors.white.withValues(alpha: 0.22)
-                              : colors.iconTileBg,
-                          borderRadius: BorderRadius.circular(10),
-                        ),
-                        child: Text(
-                          '$badgeCount',
-                          style: TextStyle(
-                            fontSize: 11.5,
-                            fontWeight: FontWeight.w700,
-                            color: selected
-                                ? Colors.white
-                                : colors.brandPrimary,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ],
-                ),
-              ),
+                    ),
+                  ),
+                ],
+              ],
             ),
           ),
         ),
