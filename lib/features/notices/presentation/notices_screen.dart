@@ -291,16 +291,15 @@ class _FilterChipBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
+    return SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
       padding: const EdgeInsets.fromLTRB(
         NoticeThemeTokens.spaceLg,
         NoticeThemeTokens.spaceXs,
         NoticeThemeTokens.spaceLg,
         NoticeThemeTokens.spaceSm,
       ),
-      child: Wrap(
-        spacing: NoticeThemeTokens.spaceSm,
-        runSpacing: NoticeThemeTokens.spaceSm,
+      child: Row(
         children: [
           _FilterPill(
             label: 'filter_all'.tr(),
@@ -314,6 +313,7 @@ class _FilterChipBar extends StatelessWidget {
               }
             },
           ),
+          const SizedBox(width: NoticeThemeTokens.spaceSm),
           _FilterPill(
             label: 'filter_unread'.tr(),
             badgeCount: unreadCount,
@@ -324,16 +324,19 @@ class _FilterChipBar extends StatelessWidget {
                   : NoticeStatusFilter.unread,
             ),
           ),
+          const SizedBox(width: NoticeThemeTokens.spaceSm),
           _FilterPill(
             label: 'category_exams'.tr(),
             selected: filter.category == NoticeCategory.exams,
             onTap: () => onToggleCategory(NoticeCategory.exams),
           ),
+          const SizedBox(width: NoticeThemeTokens.spaceSm),
           _FilterPill(
             label: 'category_classes'.tr(),
             selected: filter.category == NoticeCategory.classes,
             onTap: () => onToggleCategory(NoticeCategory.classes),
           ),
+          const SizedBox(width: NoticeThemeTokens.spaceSm),
           _FilterPill(
             label: 'category_general'.tr(),
             selected: filter.category == NoticeCategory.general,
