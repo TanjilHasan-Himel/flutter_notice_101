@@ -23,6 +23,22 @@ A single-screen student notice board built with Flutter and Dart 3. Unread notic
 - **Swipe to mark read/unread with undo:** horizontal swipe (`Dismissible` with `confirmDismiss` returning `false`) plus `UNDO` snackbar.
 - **Attachment chip:** notices with `attachment_url` show an attachment chip inside the expanded body that opens an offline preview and copy-link bottom sheet.
 
+## Screenshots & Demo
+
+- **30-second screen recording:** [Watch demo video (`Screen Recording 2026-12-09 215622.mp4`)](app_demo/Screen%20Recording%202026-12-09%20215622.mp4)
+
+| Loading Skeleton (5s) | Feed (Light · EN) | Expanded In Place |
+| :---: | :---: | :---: |
+| ![Loading skeleton](app_demo/01_loading_skeleton.jpeg) | ![Feed light English](app_demo/02_feed_light_en.jpeg) | ![Notice expanded in place](app_demo/03_notice_expanded_in_place.jpeg) |
+
+| All Read (`You're all caught up`) | Bangla + Dark Mode | Debug Controls |
+| :---: | :---: | :---: |
+| ![All read state](app_demo/04_all_read.jpeg) | ![Bangla dark mode](app_demo/05_bangla_dark_mode.jpeg) | ![Debug controls](app_demo/06_debug_controls.jpeg) |
+
+| Save Failed (Rollback + Retry) | Empty State | Error State |
+| :---: | :---: | :---: |
+| ![Save failed rollback](app_demo/07_save_failed_rollback.jpeg) | ![Empty state](app_demo/08_empty_state.jpeg) | ![Error state](app_demo/09_error_state.jpeg) |
+
 ## Architecture
 
 Feature-first clean architecture under `lib/features/notices/`:
