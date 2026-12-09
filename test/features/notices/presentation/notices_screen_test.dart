@@ -54,6 +54,7 @@ Future<void> _pumpBoard(
   WidgetTester tester,
   NoticesRepository repo, {
   Key? scopeKey,
+  Locale startLocale = const Locale('en'),
 }) async {
   SharedPreferences.setMockInitialValues({});
   await EasyLocalization.ensureInitialized();
@@ -63,7 +64,7 @@ Future<void> _pumpBoard(
       supportedLocales: const [Locale('en'), Locale('bn')],
       path: 'assets/translations',
       fallbackLocale: const Locale('en'),
-      startLocale: const Locale('en'),
+      startLocale: startLocale,
       saveLocale: false,
       assetLoader: const _LocalFileAssetLoader(),
       child: Builder(
@@ -206,6 +207,42 @@ void main() {
         expect(find.text('New'), findsOneWidget);
         expect(find.text("Couldn't mark as read"), findsOneWidget);
         expect(find.text('RETRY'), findsOneWidget);
+      },
+    );
+
+    testWidgets(
+      'debug options bottom sheet renders without overflow in Bangla on compact screen',
+      (tester) async {
+        tester.view.physicalSize = const Size(360, 640);
+        tester.view.devicePixelRatio = 1.0;
+        addTearDown(() {
+          tester.view.resetPhysicalSize();
+          tester.view.resetDevicePixelRatio();
+        });
+
+        when(() => repo.fetchNotices()).thenAnswer(
+          (_) async => NoticesResponse(
+            serverTime: '2026-12-09T12:00:00Z',
+            notices: _testNotices(),
+          ),
+        );
+
+        await _pumpBoard(
+          tester,
+          repo,
+          scopeKey: UniqueKey(),
+          startLocale: const Locale('bn'),
+        );
+        await tester.pumpAndSettle();
+
+        await tester.tap(find.byIcon(Icons.more_vert));
+        await tester.pumpAndSettle();
+
+        await tester.tap(find.text('ডিবাগ অপশন'));
+        await tester.pumpAndSettle();
+
+        expect(find.text('ডিবাগ কন্ট্রোল'), findsOneWidget);
+        expect(find.text('পড়ার অবস্থা রিসেট করুন'), findsOneWidget);
       },
     );
   });

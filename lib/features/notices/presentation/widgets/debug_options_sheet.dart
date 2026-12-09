@@ -8,6 +8,7 @@ import 'package:notice_101/features/notices/presentation/notices_controller.dart
 Future<void> showDebugOptionsSheet(BuildContext context) {
   return showModalBottomSheet<void>(
     context: context,
+    isScrollControlled: true,
     showDragHandle: true,
     builder: (_) => const _DebugOptionsSheet(),
   );
@@ -23,7 +24,7 @@ class _DebugOptionsSheet extends ConsumerWidget {
     final colors = context.noticeColors;
 
     return SafeArea(
-      child: Padding(
+      child: SingleChildScrollView(
         padding: const EdgeInsets.fromLTRB(
           NoticeThemeTokens.spaceLg,
           0,

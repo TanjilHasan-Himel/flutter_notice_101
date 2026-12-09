@@ -76,7 +76,7 @@ class NoticesScreen extends ConsumerWidget {
                   children: [
                     const Icon(Icons.translate_rounded, size: 20),
                     const SizedBox(width: 12),
-                    Text('menu_language'.tr()),
+                    Flexible(child: Text('menu_language'.tr())),
                   ],
                 ),
               ),
@@ -91,10 +91,12 @@ class NoticesScreen extends ConsumerWidget {
                       size: 20,
                     ),
                     const SizedBox(width: 12),
-                    Text(
-                      themeMode == ThemeMode.dark
-                          ? 'menu_theme_light'.tr()
-                          : 'menu_theme_dark'.tr(),
+                    Flexible(
+                      child: Text(
+                        themeMode == ThemeMode.dark
+                            ? 'menu_theme_light'.tr()
+                            : 'menu_theme_dark'.tr(),
+                      ),
                     ),
                   ],
                 ),
@@ -105,7 +107,7 @@ class NoticesScreen extends ConsumerWidget {
                   children: [
                     const Icon(Icons.tune_rounded, size: 20),
                     const SizedBox(width: 12),
-                    Text('menu_debug'.tr()),
+                    Flexible(child: Text('menu_debug'.tr())),
                   ],
                 ),
               ),

@@ -10,11 +10,12 @@ Future<void> showAttachmentPreviewSheet(
 }) {
   return showModalBottomSheet<void>(
     context: context,
+    isScrollControlled: true,
     showDragHandle: true,
     builder: (sheetContext) {
       final colors = sheetContext.noticeColors;
       return SafeArea(
-        child: Padding(
+        child: SingleChildScrollView(
           padding: const EdgeInsets.fromLTRB(
             NoticeThemeTokens.spaceLg,
             0,

@@ -8,7 +8,7 @@ abstract interface class NetworkChecker {
 /// Lightweight connectivity probe using DNS lookup so turning off internet on
 /// a real device or emulator produces authentic offline behavior without extra plugins.
 class IoNetworkChecker implements NetworkChecker {
-  const IoNetworkChecker({this.timeout = const Duration(milliseconds: 1500)});
+  const IoNetworkChecker({this.timeout = const Duration(milliseconds: 2500)});
 
   final Duration timeout;
 
@@ -16,7 +16,7 @@ class IoNetworkChecker implements NetworkChecker {
   Future<bool> hasConnection() async {
     try {
       final result = await InternetAddress.lookup(
-        'example.com',
+        'google.com',
       ).timeout(timeout);
       return result.isNotEmpty && result.first.rawAddress.isNotEmpty;
     } on SocketException {
