@@ -276,7 +276,7 @@ class NoticesScreen extends ConsumerWidget {
   }
 }
 
-class _FilterChipBar extends StatefulWidget {
+class _FilterChipBar extends StatelessWidget {
   const _FilterChipBar({
     required this.filter,
     required this.unreadCount,
@@ -290,169 +290,79 @@ class _FilterChipBar extends StatefulWidget {
   final ValueChanged<NoticeCategory?> onToggleCategory;
 
   @override
-  State<_FilterChipBar> createState() => _FilterChipBarState();
-}
-
-class _FilterChipBarState extends State<_FilterChipBar> {
-  bool _showCategories = false;
-
-  @override
   Widget build(BuildContext context) {
-    final filter = widget.filter;
-    final colors = context.noticeColors;
     final hasCategory = filter.category != null;
-    final iconActive = _showCategories || hasCategory;
 
-    return Padding(
+    return SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
       padding: const EdgeInsets.fromLTRB(
         NoticeThemeTokens.spaceLg,
         NoticeThemeTokens.spaceXs,
         NoticeThemeTokens.spaceLg,
         NoticeThemeTokens.spaceSm,
       ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+      child: Row(
         children: [
-          Row(
-            children: [
-              _FilterPill(
-                label: 'filter_all'.tr(),
-                selected:
-                    filter.status == NoticeStatusFilter.all && !hasCategory,
-                onTap: () {
-                  widget.onSelectStatus(NoticeStatusFilter.all);
-                  if (filter.category != null) {
-                    widget.onToggleCategory(filter.category);
-                  }
-                },
-              ),
-              const SizedBox(width: NoticeThemeTokens.spaceSm),
-              _FilterPill(
-                label: 'filter_unread'.tr(),
-                badgeCount: widget.unreadCount,
-                selected: filter.status == NoticeStatusFilter.unread,
-                onTap: () => widget.onSelectStatus(
-                  filter.status == NoticeStatusFilter.unread
-                      ? NoticeStatusFilter.all
-                      : NoticeStatusFilter.unread,
-                ),
-              ),
-              const SizedBox(width: NoticeThemeTokens.spaceSm),
-              Tooltip(
-                message: 'a11y_filter_topics'.tr(),
-                child: Material(
-                  color: iconActive ? colors.iconTileBg : colors.unreadCardBg,
-                  borderRadius: BorderRadius.circular(
-                    NoticeThemeTokens.chipRadius,
-                  ),
-                  child: InkWell(
-                    onTap: () =>
-                        setState(() => _showCategories = !_showCategories),
-                    borderRadius: BorderRadius.circular(
-                      NoticeThemeTokens.chipRadius,
-                    ),
-                    child: Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: NoticeThemeTokens.spaceMd,
-                        vertical: NoticeThemeTokens.spaceSm,
-                      ),
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(
-                          NoticeThemeTokens.chipRadius,
-                        ),
-                        border: Border.all(
-                          color: iconActive
-                              ? colors.brandPrimary
-                              : colors.readBorder,
-                        ),
-                      ),
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Icon(
-                            Icons.filter_list_rounded,
-                            size: 18,
-                            color: iconActive
-                                ? colors.brandPrimary
-                                : colors.unreadInk,
-                          ),
-                          if (hasCategory && !_showCategories) ...[
-                            const SizedBox(width: 6),
-                            Text(
-                              _categoryLabel(filter.category!),
-                              style: TextStyle(
-                                fontSize: 13,
-                                fontWeight: FontWeight.w600,
-                                color: colors.brandPrimary,
-                              ),
-                            ),
-                          ],
-                        ],
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-            ],
+          _FilterPill(
+            icon: Icons.all_inbox_rounded,
+            label: 'filter_all'.tr(),
+            selected: filter.status == NoticeStatusFilter.all && !hasCategory,
+            onTap: () {
+              onSelectStatus(NoticeStatusFilter.all);
+              if (filter.category != null) {
+                onToggleCategory(filter.category);
+              }
+            },
           ),
-          AnimatedSize(
-            duration: const Duration(milliseconds: 200),
-            curve: Curves.easeOutCubic,
-            alignment: Alignment.topLeft,
-            child: _showCategories
-                ? Padding(
-                    padding: const EdgeInsets.only(
-                      top: NoticeThemeTokens.spaceSm,
-                    ),
-                    child: Wrap(
-                      spacing: NoticeThemeTokens.spaceSm,
-                      runSpacing: NoticeThemeTokens.spaceSm,
-                      children: [
-                        _FilterPill(
-                          label: 'category_exams'.tr(),
-                          selected: filter.category == NoticeCategory.exams,
-                          onTap: () =>
-                              widget.onToggleCategory(NoticeCategory.exams),
-                        ),
-                        _FilterPill(
-                          label: 'category_classes'.tr(),
-                          selected: filter.category == NoticeCategory.classes,
-                          onTap: () =>
-                              widget.onToggleCategory(NoticeCategory.classes),
-                        ),
-                        _FilterPill(
-                          label: 'category_general'.tr(),
-                          selected: filter.category == NoticeCategory.general,
-                          onTap: () =>
-                              widget.onToggleCategory(NoticeCategory.general),
-                        ),
-                      ],
-                    ),
-                  )
-                : const SizedBox(width: double.infinity),
+          const SizedBox(width: NoticeThemeTokens.spaceSm),
+          _FilterPill(
+            icon: Icons.mark_email_unread_outlined,
+            label: 'filter_unread'.tr(),
+            badgeCount: unreadCount,
+            selected: filter.status == NoticeStatusFilter.unread,
+            onTap: () => onSelectStatus(
+              filter.status == NoticeStatusFilter.unread
+                  ? NoticeStatusFilter.all
+                  : NoticeStatusFilter.unread,
+            ),
+          ),
+          const SizedBox(width: NoticeThemeTokens.spaceSm),
+          _FilterPill(
+            icon: Icons.campaign_rounded,
+            label: 'category_exams'.tr(),
+            selected: filter.category == NoticeCategory.exams,
+            onTap: () => onToggleCategory(NoticeCategory.exams),
+          ),
+          const SizedBox(width: NoticeThemeTokens.spaceSm),
+          _FilterPill(
+            icon: Icons.videocam_rounded,
+            label: 'category_classes'.tr(),
+            selected: filter.category == NoticeCategory.classes,
+            onTap: () => onToggleCategory(NoticeCategory.classes),
+          ),
+          const SizedBox(width: NoticeThemeTokens.spaceSm),
+          _FilterPill(
+            icon: Icons.description_outlined,
+            label: 'category_general'.tr(),
+            selected: filter.category == NoticeCategory.general,
+            onTap: () => onToggleCategory(NoticeCategory.general),
           ),
         ],
       ),
     );
   }
-
-  String _categoryLabel(NoticeCategory category) {
-    return switch (category) {
-      NoticeCategory.exams => 'category_exams'.tr(),
-      NoticeCategory.classes => 'category_classes'.tr(),
-      NoticeCategory.general => 'category_general'.tr(),
-    };
-  }
 }
 
 class _FilterPill extends StatelessWidget {
   const _FilterPill({
+    required this.icon,
     required this.label,
     required this.selected,
     required this.onTap,
     this.badgeCount,
   });
 
+  final IconData icon;
   final String label;
   final bool selected;
   final VoidCallback onTap;
@@ -462,58 +372,86 @@ class _FilterPill extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = context.noticeColors;
 
-    return Material(
-      color: selected ? colors.brandPrimary : colors.unreadCardBg,
-      borderRadius: BorderRadius.circular(NoticeThemeTokens.chipRadius),
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(NoticeThemeTokens.chipRadius),
-        child: Container(
-          padding: const EdgeInsets.symmetric(
-            horizontal: NoticeThemeTokens.spaceMd + 2,
-            vertical: NoticeThemeTokens.spaceSm,
-          ),
-          decoration: BoxDecoration(
+    return Semantics(
+      button: true,
+      selected: selected,
+      label: label,
+      child: Tooltip(
+        message: label,
+        child: Material(
+          color: selected ? colors.brandPrimary : colors.unreadCardBg,
+          borderRadius: BorderRadius.circular(NoticeThemeTokens.chipRadius),
+          child: InkWell(
+            onTap: onTap,
             borderRadius: BorderRadius.circular(NoticeThemeTokens.chipRadius),
-            border: Border.all(
-              color: selected ? colors.brandPrimary : colors.readBorder,
-            ),
-          ),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(
-                label,
-                style: TextStyle(
-                  fontSize: 13.5,
-                  fontWeight: FontWeight.w600,
-                  color: selected ? Colors.white : colors.unreadInk,
+            child: AnimatedContainer(
+              duration: const Duration(milliseconds: 220),
+              curve: Curves.easeOutCubic,
+              padding: EdgeInsets.symmetric(
+                horizontal: selected
+                    ? NoticeThemeTokens.spaceMd + 2
+                    : NoticeThemeTokens.spaceMd,
+                vertical: NoticeThemeTokens.spaceSm,
+              ),
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(
+                  NoticeThemeTokens.chipRadius,
+                ),
+                border: Border.all(
+                  color: selected ? colors.brandPrimary : colors.readBorder,
                 ),
               ),
-              if (badgeCount != null) ...[
-                const SizedBox(width: 6),
-                Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 6,
-                    vertical: 1,
-                  ),
-                  decoration: BoxDecoration(
-                    color: selected
-                        ? Colors.white.withValues(alpha: 0.22)
-                        : colors.iconTileBg,
-                    borderRadius: BorderRadius.circular(10),
-                  ),
-                  child: Text(
-                    '$badgeCount',
-                    style: TextStyle(
-                      fontSize: 11.5,
-                      fontWeight: FontWeight.w700,
-                      color: selected ? Colors.white : colors.brandPrimary,
+              child: AnimatedSize(
+                duration: const Duration(milliseconds: 220),
+                curve: Curves.easeOutCubic,
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(
+                      icon,
+                      size: 18,
+                      color: selected ? Colors.white : colors.unreadInk,
                     ),
-                  ),
+                    if (selected) ...[
+                      const SizedBox(width: 6),
+                      Text(
+                        label,
+                        style: const TextStyle(
+                          fontSize: 13.5,
+                          fontWeight: FontWeight.w600,
+                          color: Colors.white,
+                        ),
+                      ),
+                    ],
+                    if (badgeCount != null) ...[
+                      const SizedBox(width: 6),
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 6,
+                          vertical: 1,
+                        ),
+                        decoration: BoxDecoration(
+                          color: selected
+                              ? Colors.white.withValues(alpha: 0.22)
+                              : colors.iconTileBg,
+                          borderRadius: BorderRadius.circular(10),
+                        ),
+                        child: Text(
+                          '$badgeCount',
+                          style: TextStyle(
+                            fontSize: 11.5,
+                            fontWeight: FontWeight.w700,
+                            color: selected
+                                ? Colors.white
+                                : colors.brandPrimary,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ],
                 ),
-              ],
-            ],
+              ),
+            ),
           ),
         ),
       ),

@@ -172,7 +172,7 @@ void main() {
       await _pumpBoard(tester, repo, scopeKey: UniqueKey());
       await tester.pumpAndSettle();
 
-      await tester.tap(find.text('Unread'));
+      await tester.tap(find.byTooltip('Unread'));
       await tester.pumpAndSettle();
 
       expect(find.text("You're all caught up"), findsOneWidget);
@@ -246,7 +246,7 @@ void main() {
       },
     );
 
-    testWidgets('topic filter icon expands and collapses category chips', (
+    testWidgets('filter pills stay as icons and expand text on tap', (
       tester,
     ) async {
       when(() => repo.fetchNotices()).thenAnswer(
@@ -259,19 +259,24 @@ void main() {
       await _pumpBoard(tester, repo, scopeKey: UniqueKey());
       await tester.pumpAndSettle();
 
+      // Default: All is selected/expanded; Unread & category pills show icons only.
+      expect(find.text('All'), findsOneWidget);
+      expect(find.text('Unread'), findsNothing);
       expect(find.text('Exams'), findsNothing);
 
-      await tester.tap(find.byIcon(Icons.filter_list_rounded));
+      // Tap Exams icon pill -> expands to show "Exams" label and shrinks "All".
+      await tester.tap(find.byTooltip('Exams'));
       await tester.pumpAndSettle();
 
       expect(find.text('Exams'), findsOneWidget);
-      expect(find.text('Classes'), findsOneWidget);
-      expect(find.text('General'), findsOneWidget);
+      expect(find.text('All'), findsNothing);
 
-      await tester.tap(find.byIcon(Icons.filter_list_rounded));
+      // Tap Exams again -> deselects and restores "All".
+      await tester.tap(find.byTooltip('Exams'));
       await tester.pumpAndSettle();
 
       expect(find.text('Exams'), findsNothing);
+      expect(find.text('All'), findsOneWidget);
     });
   });
 }
