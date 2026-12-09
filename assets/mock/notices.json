@@ -1,0 +1,136 @@
+{
+  "notices": [
+    {
+      "id": "n_001",
+      "category": "classes",
+      "title_en": "Class rescheduled",
+      "title_bn": "ক্লাসের সময় পরিবর্তন",
+      "body_en": "Tomorrow's Math class moves from 4 PM to 5 PM.",
+      "body_bn": "আগামীকালের গণিত ক্লাস বিকাল ৪টার বদলে ৫টায় হবে।",
+      "published_at": "09:45:00",
+      "is_read": false
+    },
+    {
+      "id": "n_002",
+      "category": "general",
+      "title_en": "Holiday notice",
+      "title_bn": "ছুটির বিজ্ঞপ্তি",
+      "body_en": "Classes will be off on Monday for the national holiday.",
+      "body_bn": "জাতীয় ছুটির কারণে সোমবার ক্লাস বন্ধ থাকবে।",
+      "published_at": "11:59:59",
+      "is_read": true
+    },
+    {
+      "id": "n_003",
+      "category": "exams",
+      "title_en": "Exam reminder",
+      "title_bn": "পরীক্ষার অনুস্মারক",
+      "body_en": "Model Test 2 starts tomorrow at 10 AM. Be ready 10 minutes early.",
+      "body_bn": "মডেল টেস্ট ২ আগামীকাল সকাল ১০টায় শুরু হবে। ১০ মিনিট আগে প্রস্তুত থাকুন।",
+      "published_at": "16:00:01",
+      "is_read": false
+    },
+    {
+      "id": "n_004",
+      "category": "general",
+      "title_en": "App update available",
+      "title_bn": "অ্যাপের নতুন সংস্করণ এসেছে",
+      "body_en": "Update the app to get the latest fixes and features.",
+      "body_bn": "সর্বশেষ ফিক্স ও ফিচার পেতে অ্যাপ আপডেট করুন।",
+      "published_at": "17:30:00",
+      "is_read": true
+    },
+    {
+      "id": "n_005",
+      "category": "classes",
+      "title_en": "Live class recording available",
+      "title_bn": "লাইভ ক্লাসের রেকর্ডিং পাওয়া যাচ্ছে",
+      "body_en": "Yesterday's English class recording is now available.",
+      "body_bn": "গতকালের ইংরেজি ক্লাসের রেকর্ডিং এখন পাওয়া যাচ্ছে।",
+      "published_at": "19:00:00",
+      "is_read": true,
+      "attachment_url": "https://notice101.edu.local/recordings/english-live-05",
+      "attachment_label_en": "Watch recording link",
+      "attachment_label_bn": "রেকর্ডিং লিংক দেখুন"
+    },
+    {
+      "id": "n_006",
+      "category": "exams",
+      "title_en": "Exam routine published",
+      "title_bn": "পরীক্ষার রুটিন প্রকাশিত হয়েছে",
+      "body_en": "The Final Term exam routine has been published. Please verify your subject codes and room assignments before Friday.",
+      "body_bn": "চূড়ান্ত পরীক্ষার রুটিন প্রকাশিত হয়েছে। শুক্রবারের আগে আপনার বিষয় কোড ও রুম নম্বর যাচাই করে নিন।",
+      "published_at": "08:30:00",
+      "is_read": false,
+      "attachment_url": "https://notice101.edu.local/routine/final-term-2026.pdf",
+      "attachment_label_en": "Final_Routine_2026.pdf",
+      "attachment_label_bn": "পরীক্ষার_রুটিন_২০২৬.pdf"
+    },
+    {
+      "id": "n_007",
+      "category": "classes",
+      "title_en": "New live class added",
+      "title_bn": "নতুন লাইভ ক্লাস যুক্ত হয়েছে",
+      "body_en": "An extra Physics problem-solving session has been scheduled for Wednesday at 6:30 PM with solved practice sheets.",
+      "body_bn": "বুধবার সন্ধ্যা ৬:৩০ মিনিটে পদার্থবিজ্ঞানের একটি অতিরিক্ত প্রশ্ন-সমাধান ক্লাস যুক্ত করা হয়েছে।",
+      "published_at": "10:15:00",
+      "is_read": false
+    },
+    {
+      "id": "n_008",
+      "category": "classes",
+      "title_en": "Chemistry lab sheet uploaded",
+      "title_bn": "রসায়ন ল্যাব শিট আপলোড হয়েছে",
+      "body_en": "Download and review Experiment 4 safety instructions before attending Thursday's lab batch.",
+      "body_bn": "বৃহস্পতিবারের ল্যাব ব্যাচে আসার আগে এক্সপেরিমেন্ট ৪-এর নির্দেশনা পড়ে নিন।",
+      "published_at": "12:20:00",
+      "is_read": true,
+      "attachment_url": "https://notice101.edu.local/labs/chemistry-exp-4.pdf",
+      "attachment_label_en": "Chemistry_Lab_Exp4.pdf",
+      "attachment_label_bn": "রসায়ন_ল্যাব_৪.pdf"
+    },
+    {
+      "id": "n_009",
+      "category": "exams",
+      "title_en": "Biology quiz syllabus updated",
+      "title_bn": "জীববিজ্ঞান কুইজের সিলেবাস আপডেট",
+      "body_en": "Chapter 5 (Cell Division) is included in Sunday's weekly MCQ quiz. Chapters 6 diagrams are excluded.",
+      "body_bn": "রবিবারের সাপ্তাহিক এমসিকিউ কুইজে অধ্যায় ৫ অন্তর্ভুক্ত থাকবে। অধ্যায় ৬-এর চিত্র বাদ দেওয়া হয়েছে।",
+      "published_at": "14:05:00",
+      "is_read": false
+    },
+    {
+      "id": "n_010",
+      "category": "general",
+      "title_en": "Fee reminder",
+      "title_bn": "মাসিক ফি পরিশোধের অনুস্মারক",
+      "body_en": "Monthly tuition fee due date for this term is the 15th. Late fee applies after the grace window.",
+      "body_bn": "এই টার্মের মাসিক টিউশন ফি পরিশোধের শেষ তারিখ ১৫ তারিখ। নির্ধারিত সময়ের পর বিলম্ব ফি প্রযোজ্য হবে।",
+      "published_at": "15:10:00",
+      "is_read": true
+    },
+    {
+      "id": "n_011",
+      "category": "general",
+      "title_en": "Merit scholarship form open",
+      "title_bn": "মেধা বৃত্তির আবেদন শুরু হয়েছে",
+      "body_en": "Eligible students may submit the term scholarship application online before next Thursday at 5 PM.",
+      "body_bn": "যোগ্য শিক্ষার্থীরা আগামী বৃহস্পতিবার বিকাল ৫টার মধ্যে অনলাইনে বৃত্তির আবেদন জমা দিতে পারবে।",
+      "published_at": "18:00:00",
+      "is_read": false,
+      "attachment_url": "https://notice101.edu.local/forms/scholarship-2026",
+      "attachment_label_en": "Scholarship Application Form",
+      "attachment_label_bn": "বৃত্তির আবেদন ফর্ম"
+    },
+    {
+      "id": "n_012",
+      "category": "exams",
+      "title_en": "Practical viva seat plan",
+      "title_bn": "ব্যবহারিক ভাইভার আসন বিন্যাস",
+      "body_en": "Roll numbers 101–160 will attend Room 204 at 9 AM, and 161–220 will attend Room 206 at 11 AM.",
+      "body_bn": "রোল ১০১–১৬০ সকাল ৯টায় রুম ২০৪-এ এবং রোল ১৬১–২২০ সকাল ১১টায় রুম ২০৬-এ উপস্থিত থাকবেন।",
+      "published_at": "20:15:00",
+      "is_read": true
+    }
+  ]
+}
