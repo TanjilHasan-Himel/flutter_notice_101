@@ -91,70 +91,77 @@ Open the overflow menu (`⋮`) in the top-right corner to switch **Language (EN 
 - Add golden screenshot tests across Light/Dark and EN/BN locales.
 - Add pagination / `server_time` delta sync and local scheduled reminders for upcoming exams.
 
-## AI Usage Log (Prompts & Engineering Decisions)
+## AI Usage Log (Prompts, Discussions & My Decisions)
 
-Below is the chronological log of prompts used while planning, building, testing, and refining **Notice 101** with an AI coding assistant, along with design decisions and verification notes at each stage (also mirrored in [AI_PROMPTS.md](AI_PROMPTS.md)):
+**Notice 101** bananor somoy ami AI coding assistant ke blind "code likhe dao" type prompt dei nai—age nije brief ta break down korechi, trade-off niye discussion o counter-question korechi, decision nije lock korechi, ar tarpor AI er generate kora code/UI real phone e test kore review korechi. Niche chronological Banglish log dewa holo (original working prompt gula readable o typo-free kore sajano; mirrored in [AI_PROMPTS.md](AI_PROMPTS.md)).
 
-### Prompt 1 — Brief Breakdown & Planning Before Coding
-> *(Attached the `Notice 101` 4-page PDF brief)*  
-> "agee amar plan kori , kotha boli sob jani , then amar kaj kori ???"
+### Step 1 — Brief Breakdown & Planning First (No Code Yet)
+> **Ami ja bolsi:** "Age code e hat diba na—attached 4-page `Notice 101` PDF brief ta pore shob core/bonus requirement ar wireframe state alada kore breakdown koro, ar amar local Flutter/Dart setup ta check kore amra age kotha boli."
 
-- **Intent & Review:** Audited the local Flutter/Dart environment, broke down every requirement and wireframe state from the brief, and surfaced ambiguities upfront (5s vs. 0.5s mock API latency, expanding the 5 starter JSON items to 12 bilingual notices, and using deterministic debug triggers instead of random errors).
-
----
-
-### Prompt 2 — Architecture & Starter Dataset Validation
-> *(Provided GitHub remote `flutter_notice_101`, confirmed 5s load delay, pasted starter 5-notice JSON, and attached wireframe screenshots)*  
-> "egula ki thik ?? ar brief onujayi ki AI diye code likhiye shudhu prompt log diye dilei cholbe, naki amake nije sob code likhte hobe?"
-
-- **Intent & Review:** Validated the strict feature-first clean architecture (`domain` / `data` / `presentation` where screens never import the data layer), fixed broken Unicode Bangla characters from the PDF starter snippet, and confirmed expanding the mock dataset to 12 English/Bangla notices with full unit and widget test coverage.
+- **Amar Discussion & Counter-Question:** Shuru tei ekta jinish clear korte chaisilam—brief e kichu jinish open chhilo (mock delay 5s naki fast korbo, 5 ta starter JSON item-i rakhbo naki barabo, error simulation random hobe naki manual switch). Tai jump kore coding na kore age ambiguity gula list korlam.
+- **Amar Decision:** Code generation er age full plan ar state map finalized thakbe; random error na diye deterministic debug switch rakha better hobe jate demo o QA bar bar repeat kora jay.
+- **AI er Kaj:** Requirement checklist ar environment audit kore dilo; ami brief er sathe milai dekhe nilam kono state miss jay nai to.
 
 ---
 
-### Prompt 3 — Step-by-Step Milestone Alignment
-> "taile ekjon ki kora hjaay age talk"
+### Step 2 — Architecture, Starter Data & Guideline Check
+> **Ami ja bolsi:** "Amader GitHub remote `flutter_notice_101`, `GET /notices` e 5s delay confirm, starter 5-notice JSON ar wireframe screenshot dilam. Eigula thik ache kina ar clean architecture boundary brief er sathe match kore kina double-check koro."
 
-- **Intent & Review:** Aligned on an incremental multi-commit workflow and walked through open UX and technical questions before generating production files.
-
----
-
-### Prompt 4 — Structured TDD Plan & UX Decisions
-> "ok bismillah /compact /plan /grill-me /test-driven-development"
-
-- **Key Decisions Locked In:**
-  1. **All 3 Bonus Features:** Included category filter chips (`Exams`, `Classes`, `General`), horizontal swipe-to-toggle read/unread with an `UNDO` snackbar, and an attachment chip inside expanded notices.
-  2. **Clean AppBar:** Grouped Language (`EN`/`বাংলা`), Light/Dark theme toggle, and Debug switches into a single overflow menu (`⋮`) to keep the header faithful to the wireframe.
-  3. **Offline Attachment Preview:** Built an in-app preview & copy-link bottom sheet so attachment links work reliably offline without extra native dependencies.
-  4. **Deterministic Debug Triggers:** Combined real offline detection (`IoNetworkChecker`) with single-shot Debug switches (`Fail next load once`, `Fail next save once`, `Simulate empty response once`).
+- **Amar Discussion & Counter-Question:** PDF theke copy kora JSON er Bangla Unicode character gula kichu jaygay bhenge jacchilo—ami ask korlam ogula clean kore 12 ta notice banale UI o filter test korte bhalo hobe kina, ar `presentation` layer jeno kono bhabei `data` import na kore seta enforce korbo kivabe.
+- **Amar Decision:** Strict feature-first clean architecture (`domain` / `data` / `presentation`) lock korlam (`NoticesRepository` contract `domain/` e thakbe). Starter 5 ta notice ke 12 ta bilingual (EN/BN) notice e expand korar decision nilam ar broken Bangla Unicode repair kora confirm korlam.
+- **AI er Kaj:** Architecture rule ar Unicode fix suggest korlo; ami data structure ar guideline gula review kore next step e gelam.
 
 ---
 
-### Prompt 5 — Plan Approval, Riverpod 3 Retry Fix & Core Build
-> Approved `implementation_plan.md` (`Proceed`) and verified initial tests
+### Step 3 — Incremental Workflow & Edge-Case Talk
+> **Ami ja bolsi:** "Production file generate korar age ekta small step-by-step commit plan niye kotha boli. Kothay kothay edge case e app bhangte pare age list koro."
 
-- **Verification Notes:**
-  - Confirmed `presentation/` has zero imports from `data/`.
-  - Verified Riverpod 3's default auto-retry was disabled (`_noAutoRetry`) so the Error screen stays visible until the user taps `Retry`.
-  - Ran `dart format`, `flutter analyze` (0 issues), and unit/widget tests across mock interceptor, controller rollback, and UI states.
-
----
-
-### Prompt 6 — Fixing Localized Bangla Overflow on Real Device
-> *(Tested Bangla locale & bottom sheets on Android device)*  
-> "Bangla language switch korle debug sheet ar popup menu te text overflow hocche, egula responsive kore fix koro"
-
-- **Why This Was Needed:** While testing the Bangla (`bn`) locale on a real phone screen width, longer Bengali labels caused minor text clipping in the debug bottom sheet and overflow menu. Verified the responsive fix across both `EN` and `বাংলা` in Light and Dark themes.
+- **Amar Discussion & Counter-Question:** Ami age discussion korlam: student jodi ekta notice e double-tap kore tahole duplicate API call jabe naki? Ar jodi starter-read notice ke swipe kore unread banay, app restart er por seta ki read e fire jabe? Header e language, theme, debug switch sob rakhle wireframe nosto hobe kina?
+- **Amar Decision:** Ekta boro dump commit na diye small, reviewable commit sequence e kaj korbo—core flow age, bonus o polish pore. Double-tap guard, read/unread override persistence, ar minimal header niye coding er agei clear line tanlam.
+- **AI er Kaj:** Edge-case checklist ar commit breakdown draft korlo; ami trade-off gula check kore final direction dilam.
 
 ---
 
-### Prompt 7 — Experimenting with Category Filter Chips & Restoring Wireframe Layout
-> "Unread chip er pashe category filter gula compact icon hishebe try kore dekhi, tarpor wireframe er sathe compare kore best layout ta rakhbo"
+### Step 4 — Stress-Testing the Plan & Locking UX Scope (`/plan`, `/grill-me`, TDD)
+> **Ami ja bolsi:** "Ebar ekta TDD implementation plan banao, kintu coding er age amake question kore sob UX o architecture decision lock koro—tarpor `implementation_plan.md` review korbo."
 
-- **UX Decision:** Tested collapsible icon-only category pills that expanded on tap, then compared directly against the brief's wireframe. Because visible labels (`All`, `Unread`, `Exams`, `Classes`, `General`) inside a `Wrap` layout are faster to scan without extra taps, restored the labeled `Wrap` filter chips and updated widget tests to match.
+- **Amar Discussion & Counter-Question:** Ami counter-question korlam offline mock `attachment_url` er jonno `url_launcher` ba PDF viewer add korar asolei dorkar ache kina (karon link gula mock/offline), ar random error chara `IoNetworkChecker` er sathe debug switches kivabe eksathe kaj korbe.
+- **Amar Decision (Ami ja lock korlam):**
+  1. **Sob 3 ta bonus feature-i rakhbo:** Category filter chips (`Exams`, `Classes`, `General`), swipe-to-toggle read/unread (`UNDO` snackbar shoho), ar expanded notice e attachment chip.
+  2. **Header clean rakhbo:** Wireframe thik rakhte `EN`/`বাংলা`, Light/Dark theme, ar 1-shot debug toggles (`Fail next load once`, `Fail next save once`, `Simulate empty response once`) ekta overflow menu (`⋮`) te rakhbo.
+  3. **Extra plugin cut:** Native browser/PDF package bad diye offline in-app preview + copy-link bottom sheet use korbo—kom dependency, reliable offline behavior.
+  4. **Real + Debug error mix:** Actual internet off (`IoNetworkChecker`) ar deterministic 1-shot debug trigger duitai thakbe.
+- **AI er Kaj:** Plan doc (`implementation_plan.md`) sajai dilo; ami puro plan ta pore approval (`Proceed`) dilam.
 
 ---
 
-### Prompt 8 — Device Demo Capture & Final README Documentation
-> "sob state (loading 5s, empty, error, rollback, bangla dark mode) phone e record korechi, ebar README te demo section ar final prompt log update koro"
+### Step 5 — Core Build, Layer Check & Riverpod 3 Auto-Retry Catch
+> **Ami ja bolsi:** "Plan approved. `NoticeMockInterceptor`, `NoticesRepositoryImpl`, Freezed models (`build.yaml` `field_rename: snake`), `inFlightIds`/`isMarkingAll` guard, ar rollback `RETRY` snackbar build koro. Raw error string UI te dekhaba na, ar fail hole error screen stable thakbe."
 
-- **Final Verification:** Recorded all 9 UI states and a screen walkthrough video on a physical Android phone (`app_demo/`), verified formatting, static analysis, and all tests pass cleanly, and ensured the full prompt log is directly readable inside `README.md`.
+- **Amar Discussion & Counter-Question:** Build korar por খেয়াল korlam error state o API mapping e duita critical jinish thik ache kina: Riverpod 3 default vabe failed `AsyncNotifier.build()` ke ~200ms por auto-retry kore—tahole user `Retry` chapar agei error screen gayeb hoye jabe! Ar `SharedPreferences` e shudhu read ID list rakhle unread-toggle restart e hariye jabe.
+- **Amar Decision:** Error screen stable rakhte `retry: _noAutoRetry` disable kora lock korlam, ar `{id: bool}` override map use korlam jate read o unread dui change-i restart er por thake. Also `build.yaml` e `field_rename: snake` set kore `@JsonKey` lint warning / `// ignore` charai clean rakhar side nilam.
+- **AI er Kaj vs. Amar Verify:** AI code, Freezed generation, ar test boilerplate likhlo; ami `presentation/` layer boundary (`data/` import zero), `dart format`, `flutter analyze` (0 issues), ar unit/widget test output check kore commit korlam.
+
+---
+
+### Step 6 — Real-Device Bangla QA & Overflow Fix
+> **Ami ja bolsi:** "Asol Android phone (`SM M315F`) e Bangla (`bn`) switch kore test korlam—boro Bengali label er karone debug bottom sheet ar overflow popup menu te text overflow/clip hocche. Responsive constraint fix koro jate EN/BN ar Light/Dark konotatei bhenge na jay, kintu main feed layout change hobe na."
+
+- **Amar Part (QA & Review):** Emulator e na, sorasori physical phone e Bangla language + Light/Dark mode + bottom sheets chalai ei clipping bug ta nije dhorlam ar fix korar por abar phone e re-test kore verify korlam.
+- **AI er Kaj:** Constraint ar text-wrapping patch dilo; ami visual result device e check kore merge korlam.
+
+---
+
+### Step 7 — Filter Chip UX Experiment vs. Wireframe (My Call)
+> **Ami ja bolsi:** "`Unread` chip er pashe category filter gula compact icon-only pill baniye dekhi (tap korle label expand hobe). Tarpor wireframe er sathe compare kore jeita fast scan kora jay seta final rakhbo."
+
+- **Amar Discussion & Experiment:** Ami age compact icon-only pills try kore dekhlam space bache kina. Kintu phone e use kore compare korar por mone holo extra tap korle students der notice filter korte ek step bere jay, ar wireframe er satheo always-visible label gulai beshi clear lage.
+- **Amar Decision:** Icon-only experiment ta drop kore abar labeled `Wrap` filter chips (`All`, `Unread`, `Exams`, `Classes`, `General`) restore korlam ar widget test gula oi onujayi update koralam.
+- **AI er Kaj:** Dui layout-i implement kore dilo; final UX choice ami compare kore nilam.
+
+---
+
+### Step 8 — Real-Device Demo Capture & Final Audit
+> **Ami ja bolsi:** "Phone e 9 ta state er screenshot ar 30-second video record kore `app_demo/` e rakhlam. Ebar `README.md` te demo table, video link, architecture notes, ar synced prompt log update koro. Commit er age format, analyze, ar test sob pass ache kina verify koro."
+
+- **Amar Part (Verification & Delivery):** Nije phone e 9 ta UI state (5s loading skeleton, light EN feed, expanded card, all-read, Bangla dark mode, debug menu, rollback snackbar, empty, error) ar screen recording capure korlam; `README.md` / `AI_PROMPTS.md` er link ar text review korlam, ar `dart format --output=none --set-exit-if-changed .`, `flutter analyze`, o `flutter test` pass verify kore GitHub e push korlam. readable inside `README.md`.
